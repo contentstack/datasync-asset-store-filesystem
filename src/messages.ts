@@ -16,6 +16,12 @@ export const messages = {
       'Failed to load content store:',
     assetDownloadFailed: (asset: any) => 
       `Failed to download asset ${JSON.stringify(asset)}`,
+    hostNotAllowed: (host: string) =>
+      `Asset host is not in the allowed host list: ${host}`,
+    httpsRequired: (url: string) =>
+      `Asset url must use https: ${url}`,
+    invalidUrl: (url: string) =>
+      `Asset url is not valid: ${url}`,
   },
   
   // Info/Debug messages
