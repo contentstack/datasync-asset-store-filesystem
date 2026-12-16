@@ -10,6 +10,7 @@ import { join } from 'path'
 import { defaultConfig } from './config'
 import { FSAssetStore } from './filesystem'
 import { messages } from './messages'
+import { assertSafeSegment } from './utils'
 
 let assetStoreConfig
 let assetStoreInstance
@@ -44,7 +45,7 @@ export const getAssetLocation = (asset, config) => {
     if (keys[i].charAt(0) === ':') {
       const k = keys[i].substring(1)
       if (asset[k]) {
-        values.push(asset[k])
+        values.push(assertSafeSegment(k, asset[k]))
       } else {
         throw new TypeError(messages.errors.keyNotExist(keys[i], asset))
       }
@@ -88,7 +89,7 @@ export const getFileLocation = (asset, config) => {
     if (keys[i].charAt(0) === ':') {
       const k = keys[i].substring(1)
       if (asset[k]) {
-        values.push(asset[k])
+        values.push(assertSafeSegment(k, asset[k]))
       } else {
         throw new TypeError(messages.errors.keyNotExist(keys[i], asset))
       }
